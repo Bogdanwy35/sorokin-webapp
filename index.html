@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Sorokin Retouch Panel</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      background: #0f0f13;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #7f5af0;
+      background: #16161f;
+      font-size: 17px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .btn span {
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Выбери режим ретуши</h1>
+
+  <button class="btn" onclick="selectMode('cheap')">
+    <span>💸</span> Дешевая ретушь
+  </button>
+
+  <button class="btn" onclick="selectMode('sorokin')">
+    <span>⭐</span> СорокинРетушь
+  </button>
+
+  <button class="btn" onclick="selectMode('faceswap')">
+    <span>✂️</span> Замена лица (в разработке)
+  </button>
+
+  <button class="btn" onclick="selectMode('background')">
+    <span>🧼</span> Чистка фона (в разработке)
+  </button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function selectMode(mode) {
+      tg.sendData(JSON.stringify({action: "set_mode", mode: mode}));
+      tg.close();
+    }
+  </script>
+</body>
+</html>
